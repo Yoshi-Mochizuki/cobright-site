@@ -43,9 +43,12 @@
 
   /* Gallup-Certified Strengths Coach ロゴ（Web用：幅200px＝Gマーク高さ約44px、余白44px） */
   .glogo{display:block;width:200px;height:auto;background:#fff}
-  .glogo-hero{position:absolute;top:56px;right:48px;z-index:3}
+  .hero-logo-wrap{position:absolute;top:56px;left:0;right:0;z-index:3;pointer-events:none}
+  .hero-logo-wrap .wrap{position:relative;height:0}
+  .hero-logo-wrap .glogo{position:absolute;top:0;right:-20px}
   #profile .wrap{position:relative}
   .glogo-profile{position:absolute;top:0;right:-20px;z-index:3}
+  @media (max-width:1128px){.glogo-profile,.hero-logo-wrap .glogo{right:0}}
   /* hero */
   .hero{position:relative;overflow:hidden;padding:170px 0 84px}
   .hero .burst-bg{position:absolute;left:-90px;top:-40px;width:620px;height:620px;opacity:.95;pointer-events:none}
@@ -156,7 +159,8 @@
     nav.links a{white-space:nowrap;opacity:.85}
     section[id]{scroll-margin-top:130px}
     .hero{padding:150px 0 48px}
-    .glogo-hero{top:44px;right:44px}
+    .hero-logo-wrap{top:44px}
+    .hero-logo-wrap .glogo{right:24px}
     section.s{padding-top:56px}
     .glogo-profile{position:static;margin:0 0 44px auto}
     .hero h1{font-size:26px}
@@ -221,7 +225,9 @@
 <!-- HERO -->
 <section class="hero">
   <span class="burst-bg" data-burst data-burst-cream></span>
-  <img class="glogo glogo-hero" src="gallup-logo.png" alt="Gallup-Certified Strengths Coach" width="751" height="207">
+  <div class="hero-logo-wrap"><div class="wrap">
+    <img class="glogo glogo-hero" src="gallup-logo.png" alt="Gallup-Certified Strengths Coach" width="751" height="207">
+  </div></div>
   <div class="inner">
     <div>
       <p class="kicker">Coaching &amp; Strengths</p>
