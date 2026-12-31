@@ -29,9 +29,9 @@
   /* header */
   header.site{position:sticky;top:0;z-index:40;background:rgba(251,248,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .site .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:74px}
-  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap;flex:none}
   .brand .burst{width:34px;height:34px;display:block}
-  .brand .wordmark{font-family:var(--serif);font-size:27px;letter-spacing:.02em}
+  .brand .wordmark{font-family:var(--serif);font-size:27px;letter-spacing:.02em;white-space:nowrap}
   .brand .wordmark .b{color:var(--gold)}
   nav.links{display:flex;gap:26px;font-size:17px}
   nav.links a{text-decoration:none;color:var(--ink);opacity:.82;white-space:nowrap}
@@ -176,7 +176,7 @@
     .contact dd{overflow-wrap:anywhere}
     footer.f{flex-direction:column;gap:6px}
   }
-  @media (max-width:960px){
+  @media (max-width:1060px){
     header.site .inner{flex-wrap:wrap;height:auto;padding:10px 0 0}
     nav.links{display:flex;order:3;width:100%;overflow-x:auto;gap:18px;font-size:14px;padding:8px 0 10px;margin-top:6px;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
     nav.links a{opacity:.85}
