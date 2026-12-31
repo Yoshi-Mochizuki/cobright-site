@@ -45,9 +45,9 @@
   .glogo{display:block;width:200px;height:auto;background:#fff}
   .hero-side{text-align:right}
   .hero-side .glogo{display:inline-block;margin-bottom:44px}
-  #profile .wrap{position:relative}
-  .glogo-profile{position:absolute;top:0;right:-20px;z-index:3}
-  @media (max-width:1128px){.glogo-profile{right:0}}
+  .name-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .glogo-name{width:150px;height:auto}
+  @media (max-width:640px){.glogo-name{width:130px}}
   /* hero */
   .hero{position:relative;overflow:hidden;padding:96px 0 84px}
   .hero .burst-bg{position:absolute;left:-90px;top:-40px;width:620px;height:620px;opacity:.95;pointer-events:none}
@@ -382,7 +382,6 @@
 <!-- PROFILE -->
 <section class="s" id="profile">
   <div class="wrap">
-    <img class="glogo glogo-profile" src="gallup-logo.png" alt="Gallup-Certified Strengths Coach" width="751" height="207">
     <div class="head">
       <p class="kicker">04 — Profile</p>
       <div><h2>プロフィール</h2></div>
@@ -390,7 +389,10 @@
     <div class="profile">
       <div class="portrait"><img src="profile.jpg" alt="望月昭良 プロフィール写真"></div>
       <div>
-        <h3>望月 昭良</h3>
+        <div class="name-row">
+          <h3>望月 昭良</h3>
+          <img class="glogo glogo-name" src="gallup-logo.png" alt="Gallup-Certified Strengths Coach" width="751" height="207">
+        </div>
         <p class="role"><span class="nw">Co-Bright</span>　<span class="nw">Gallup認定ストレングスコーチ</span></p>
         <p class="text">鋳造品製造メーカーの技術営業としてお客様との懸け橋となりながら、<br>グロービス経営大学院でMBAを取得。<br>在学中にGallup認定ストレングスコーチのライセンスを取得。<br>人の成長に伴走したいという想いから、コーチングを始める。</p>
         <dl class="facts">
