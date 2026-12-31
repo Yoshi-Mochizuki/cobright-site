@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Co-Bright｜あなたの中の、まだ見ぬ強みを照らす</title>
+<style>
+  :root{
+    --ink:#123025; --ink-2:#17362A; --cream:#FBF8F1; --cream-2:#F4EFE4;
+    --gold:#B0822A; --gold-lt:#D8B25A; --muted:#5E6D62; --line:#D9D1BD;
+    --serif:"Calibri","Candara","Segoe UI","Hiragino Sans","Yu Gothic","游ゴシック",sans-serif;
+    --sans:"Calibri","Candara","Segoe UI","Hiragino Sans","Yu Gothic","游ゴシック",sans-serif;
+    --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+  img{max-width:100%}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.04em;line-height:1.5;margin:0}
+  p{margin:0}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .small{font-size:13px;color:var(--muted)}
+  .kicker{font-family:var(--serif);font-size:13px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}
+
+  /* draft ribbon */
+  .draft{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--ink);color:var(--cream);font-size:11px;letter-spacing:.18em;padding:8px 12px;border-radius:2px;opacity:.85}
+
+  /* header */
+  header.site{position:sticky;top:0;z-index:40;background:rgba(251,248,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .site .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:74px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand .burst{width:34px;height:34px;display:block}
+  .brand .wordmark{font-family:var(--serif);font-size:24px;letter-spacing:.02em}
+  .brand .wordmark .b{color:var(--gold)}
+  nav.links{display:flex;gap:26px;font-size:14px}
+  nav.links a{text-decoration:none;color:var(--ink);opacity:.82}
+  nav.links a:hover{opacity:1;color:var(--gold)}
+  .cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--cream);text-decoration:none;font-size:14px;padding:12px 20px;border-radius:2px}
+  .cta:hover{background:var(--ink-2)}
+  .cta.gold{background:var(--gold)}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:96px 0 84px}
+  .hero .burst-bg{position:absolute;left:-90px;top:-40px;width:620px;height:620px;opacity:.95;pointer-events:none}
+  .hero .inner{position:relative;max-width:var(--max);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+  .hero h1{font-size:clamp(30px,4.6vw,56px);line-height:1.55}
+  .hero .lead{margin-top:28px;font-size:16px;max-width:34em;color:#2b4236}
+  .hero .meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+  .hero .actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+
+  /* generic section */
+  section.s{padding:96px 0}
+  section.s + section.s{border-top:1px solid var(--line)}
+  .s .head{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:baseline}
+  .s h2{font-size:clamp(24px,2.6vw,34px)}
+  .s .sub{margin-top:12px;color:var(--muted);font-size:14px}
+
+  /* lists */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+  .card{border:1px solid var(--line);padding:28px 24px;background:#fff}
+  .card h3{font-size:19px;margin-bottom:12px}
+  .card p{font-size:14px;color:#31473b}
+  .card .num{font-family:var(--serif);color:var(--gold);font-size:13px;letter-spacing:.2em}
+  .checks{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px}
+  .checks li{position:relative;padding-left:28px;font-size:15px}
+  .checks li:before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+
+  /* menu */
+  .menus{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+  .menu{background:var(--ink);color:var(--cream);padding:30px 26px;display:flex;flex-direction:column;gap:12px}
+  .menu h3{font-size:20px}
+  .menu p{font-size:14px;color:#cfd8cf;flex:1}
+  .menu .price{font-family:var(--serif);color:var(--gold-lt);font-size:14px;letter-spacing:.08em}
+
+  /* profile */
+  .profile{display:grid;grid-template-columns:300px 1fr;gap:44px;margin-top:44px;align-items:start}
+  .portrait{aspect-ratio:4/5;border:1px solid var(--line);background:repeating-linear-gradient(45deg,#f1ecdf,#f1ecdf 12px,#eae4d5 12px,#eae4d5 24px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;letter-spacing:.14em}
+  .profile h3{font-size:26px}
+  .profile .role{margin-top:6px;color:var(--gold);font-size:14px;letter-spacing:.06em}
+  .profile .text{margin-top:18px;font-size:14.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chips span{font-size:12.5px;border:1px solid var(--line);padding:5px 10px;border-radius:999px;background:#fff}
+  .quote{margin-top:24px;padding-left:18px;border-left:2px solid var(--gold-lt);font-family:var(--serif);font-size:15px}
+  dl.facts{margin:22px 0 0;display:grid;grid-template-columns:96px 1fr;gap:8px 16px;font-size:14px}
+  dl.facts dt{color:var(--muted)}
+
+  /* faq */
+  details{border-top:1px solid var(--line);padding:22px 0}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font-family:var(--serif);color:var(--gold)}
+  details[open] summary:after{content:"–"}
+  details p{margin-top:14px;font-size:14px;color:#31473b}
+
+  /* contact */
+  .contact{background:var(--ink);color:var(--cream)}
+  .contact .head{color:var(--cream)}
+  .contact h2{color:var(--cream)}
+  .contact .sub{color:#b9c6b9}
+  .contact .box{margin-top:44px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
+  .contact .big{font-family:var(--serif);font-size:clamp(22px,2.6vw,32px);line-height:1.7}
+  .contact .cta.gold{color:#12241c}
+  .contact dl{display:grid;grid-template-columns:84px 1fr;gap:10px 14px;font-size:14px;color:#d6ded4;margin:26px 0 0}
+  .contact dt{color:#93a493}
+
+  /* what is coaching */
+  .coach-intro{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;margin-top:44px;align-items:start}
+  .coach-intro .prose p{font-size:15px;margin-bottom:18px;color:#2b4236}
+  .coach-intro .prose strong{font-weight:600;border-bottom:1px solid var(--gold-lt)}
+  .coach-what h3{font-size:19px;margin-bottom:16px}
+  .coach-what ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .coach-what li{position:relative;padding-left:26px;font-size:14.5px;color:#31473b}
+  .coach-what li:before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+  .coach-vs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .coach-vs article{border-top:2px solid var(--ink);padding-top:18px}
+  .coach-vs article.on{border-top-color:var(--gold)}
+  .coach-vs h3{font-size:17px}
+  .coach-vs .en{font-family:var(--serif);font-size:12px;letter-spacing:.18em;color:var(--gold)}
+  .coach-vs p{font-size:13.5px;color:var(--muted);margin-top:8px}
+  .scenes{margin-top:44px}
+  .scenes .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .scenes .tags span{font-size:12.5px;border:1px solid var(--line);padding:5px 12px;border-radius:999px;background:#fff}
+
+  footer.f{padding:34px 0;display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted)}
+
+  @media (max-width:860px){
+    nav.links{display:none}
+    .hero .inner{grid-template-columns:1fr}
+    .hero .burst-bg{width:380px;height:380px;left:-120px;top:-80px}
+    .s .head{grid-template-columns:1fr;gap:6px}
+    .cards,.menus{grid-template-columns:1fr}
+    .coach-intro,.coach-vs{grid-template-columns:1fr}
+    .checks{grid-template-columns:1fr}
+    .profile{grid-template-columns:1fr}
+    .portrait{max-width:260px}
+    .contact .box{grid-template-columns:1fr}
+  }
+</style>
+<meta name="description" content="Gallup認定ストレングスコーチ望月昭良のコーチング。強みを言葉にし、見方を少し変える。40代の管理職・キャリアチェンジのための1対1のコーチングと管理職研修。">
+<meta property="og:title" content="Co-Bright｜あなたの中の、まだ見ぬ強みを照らす">
+<meta property="og:description" content="Gallup認定ストレングスコーチ望月昭良のコーチング。強みを言葉にし、見方を少し変える。">
+<meta property="og:type" content="website">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap inner">
+    <a class="brand" href="#top">
+      <span class="burst" data-burst></span>
+      <span class="wordmark">Co-<span class="b">Bright</span></span>
+    </a>
+    <nav class="links">
+      <a href="#coaching">コーチングとは</a>
+      <a href="#for">はじめての方へ</a>
+      <a href="#about">アプローチ</a>
+      <a href="#menu">メニュー</a>
+      <a href="#profile">プロフィール</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <a class="cta" href="#contact">無料相談</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <span class="burst-bg" data-burst data-burst-cream></span>
+  <div class="inner">
+    <div>
+      <p class="kicker">Coaching &amp; Strengths</p>
+      <h1>あなたの中の、<br>まだ見ぬ強みを照らす。</h1>
+      <p class="lead">強みを言葉にし、見方を少し変える。それだけで、人は前に進める。Gallup認定ストレングスコーチ 望月昭良のコーチング。</p>
+      <div class="actions">
+        <a class="cta gold" href="#contact">無料相談を申し込む</a>
+        <a class="cta" href="#menu">メニューを見る</a>
+      </div>
+    </div>
+    <div>
+      <p class="small">Gallup-Certified Strengths Coach<br>望月 昭良（もちづき あきよし）</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS COACHING -->
+<section class="s" id="coaching">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">00 — What is Coaching</p>
+      <div>
+        <h2>コーチングとは</h2>
+        <p class="sub">対話を通して、その人が自分で考え、動き出すのを支える関わり方です。</p>
+      </div>
+    </div>
+    <div class="coach-intro">
+      <div class="prose">
+        <p>「コーチ（coach）」の語源は、<strong>馬車</strong>。大切な人を、その人が望む場所まで送り届ける、という意味から来ています。</p>
+        <p>コーチは答えを渡しません。問いを投げかけ、話を聴く。その対話の中で、相手自身が気づき、考え、次の一歩を選んでいきます。</p>
+        <blockquote class="quote">答えは、あなたの中にある。<br>コーチの仕事は、それに光を当てること。</blockquote>
+      </div>
+      <div class="card coach-what">
+        <h3>コーチングで起きること</h3>
+        <ul>
+          <li>新しい気づきが生まれる</li>
+          <li>物事を見る視点が増える</li>
+          <li>考え方や行動の選択肢が増える</li>
+          <li>目標に向けた一歩が進む</li>
+        </ul>
+      </div>
+    </div>
+    <div class="coach-vs">
+      <article>
+        <p class="en">TEACHING</p>
+        <h3>ティーチング</h3>
+        <p>知識や正解を、教える。</p>
+      </article>
+      <article>
+        <p class="en">COUNSELING</p>
+        <h3>カウンセリング</h3>
+        <p>過去や感情に、寄り添う。</p>
+      </article>
+      <article class="on">
+        <p class="en">COACHING</p>
+        <h3>コーチング</h3>
+        <p>未来と行動に、伴走する。</p>
+      </article>
+    </div>
+    <div class="scenes">
+      <p class="small">こんな場面で使われています</p>
+      <div class="tags">
+        <span>リーダーシップ</span><span>部下育成</span><span>キャリアチェンジ</span><span>チームづくり</span><span>強みを生かす</span><span>意思決定</span><span>セルフマネジメント</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR -->
+<section class="s" id="for">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">01 — For You</p>
+      <div>
+        <h2>こんな方のためのコーチングです</h2>
+        <p class="sub">次のどれかに心当たりがあれば、ぜひ一度話してみてください。</p>
+      </div>
+    </div>
+    <ul class="checks">
+      <li>自分の強みを、きちんと言葉にしたい</li>
+      <li>部下やチームを、どう動かせばよいか迷っている</li>
+      <li>40代になり、この先のキャリアを考え直したい</li>
+      <li>決めたいことはあるのに、決めきれない</li>
+      <li>仕事の成果は出ているのに、満たされない感じがある</li>
+      <li>自分の判断に、自信を持ちたい</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="s" id="about">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">02 — Approach</p>
+      <div>
+        <h2>Co-Brightのコーチング</h2>
+        <p class="sub">「正解を教える」ではなく、「その人の中にある答えに光を当てる」。</p>
+      </div>
+    </div>
+    <div class="cards">
+      <article class="card"><p class="num">01</p><h3>強みの言語化</h3><p>Gallupの資質を土台に、あなたが自然に力を発揮する瞬間を言葉にします。強みは、名前がつくと使えるようになります。</p></article>
+      <article class="card"><p class="num">02</p><h3>捉え方の切り替え</h3><p>出来事は同じでも、見方を変えれば選択肢が増えます。コーチングは、その「切り替え」に付き合う時間です。</p></article>
+      <article class="card"><p class="num">03</p><h3>心理的安全性を土台に</h3><p>評価を手放し、否定をしない。心理的安全性のある対話の場でこそ、人は本音で考えられます。</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="s" id="menu">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">03 — Service</p>
+      <div>
+        <h2>メニュー</h2>
+        <p class="sub">料金・回数はご相談のうえ決定します。</p>
+      </div>
+    </div>
+    <div class="menus">
+      <article class="menu">
+        <h3>個人コーチング</h3>
+        <p>オンライン（60分）／月2回を目安に、3ヶ月〜。強みの言語化から、目標と行動の整理まで、1対1で丁寧に伴走します。</p>
+        <p class="price">料金は無料相談にてご案内</p>
+      </article>
+      <article class="menu">
+        <h3>管理職研修</h3>
+        <p>課長クラス・管理職向け。強みを活かすマネジメントを、ワークと対話で学ぶ半日または1日の研修です。</p>
+        <p class="price">お見積りにて</p>
+      </article>
+      <article class="menu">
+        <h3>note連載</h3>
+        <p>強み、キャリア、対話についての書きもの。無料で読めるので、まずはここからでも。</p>
+        <p class="price">準備中</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="s" id="profile">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">04 — Profile</p>
+      <div><h2>プロフィール</h2></div>
+    </div>
+    <div class="profile">
+      <div class="portrait">写真（差し替え）</div>
+      <div>
+        <h3>望月 昭良</h3>
+        <p class="role">Co-Bright ／ Gallup認定ストレングスコーチ</p>
+        <p class="text">商社の営業として現場に立ちながら、2024年〜2026年にグロービス経営大学院でMBAを学ぶ。在学中にGallup認定ストレングスコーチのライセンスを取得。人の成長に伴走したいという想いから、コーチングを始める。</p>
+        <dl class="facts">
+          <dt>強み</dt><dd>成長促進／責任感／収集心／ポジティブ／学習欲／最上志向／適応性／調和性／共感性／運命志向</dd>
+          <dt>大切にしていること</dt><dd>人の喜びのために貢献することで、自分自身も喜びを感じること。心理的安全性なきところにイノベーションなし。</dd>
+          <dt>任務</dt><dd>成長支援を通じ、人々の幸せを実現する。</dd>
+        </dl>
+        <p class="quote">「運は動より生ず」「勇気は自信に先行し、経験が勇気を創る」</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="s" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">05 — FAQ</p>
+      <div><h2>よくある質問</h2></div>
+    </div>
+    <div style="margin-top:40px">
+      <details><summary>コーチングとカウンセリングは何が違うのですか？</summary><p>カウンセリングが「過去と感情の整理」を扱うのに対し、コーチングは「今とこれからの選択」に焦点を当てます。答えは、あなたの中にあります。</p></details>
+      <details><summary>オンラインでも効果はありますか？</summary><p>はい。むしろ移動時間がなく、落ち着いた環境で集中できる分、対面と変わらず、あるいはそれ以上に深い対話ができます。</p></details>
+      <details><summary>何回くらいで変化が感じられますか？</summary><p>個人差はありますが、3〜6回を目安に「自分の言葉で語れる」感覚が育ってきます。まずは無料相談でご相性をご確認ください。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="s contact" id="contact">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">06 — Contact</p>
+      <div>
+        <h2>お問い合わせ・無料相談</h2>
+        <p class="sub">「まず話を聞いてみたい」だけでも構いません。30分の無料相談をお受けしています。</p>
+      </div>
+    </div>
+    <div class="box">
+      <div>
+        <p class="big">一歩を、<br>一緒に決めませんか。</p>
+        <p style="margin-top:26px"><a class="cta gold" href="mailto:akiyoshi.mochizuki.2024@globis.ac.jp?subject=%E7%84%A1%E6%96%99%E7%9B%B8%E8%AB%87%E3%81%AE%E3%81%94%E7%94%B3%E3%81%97%E8%BE%BC%E3%81%BF">無料相談はこちら（メール）</a></p>
+      </div>
+      <div>
+        <dl>
+          <dt>メール</dt><dd>akiyoshi.mochizuki.2024@globis.ac.jp</dd>
+          <dt>note</dt><dd>準備中</dd>
+          
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="f wrap">
+  <span>© 2026 Co-Bright</span>
+  <span>望月昭良｜Gallup-Certified Strengths Coach</span>
+</footer>
+
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg", N=16;
+  function burst(el){
+    var size = el.clientWidth || 120, mono = el.hasAttribute("data-burst-cream");
+    var svg=document.createElementNS(NS,"svg");
+    svg.setAttribute("viewBox","0 0 600 600"); svg.setAttribute("width",size); svg.setAttribute("height",size);
+    svg.style.display="block"; svg.style.width="100%"; svg.style.height="100%";
+    var defs=document.createElementNS(NS,"defs");
+    defs.innerHTML = mono
+      ? '<radialGradient id="g'+Math.random().toString(36).slice(2)+'" cx="300" cy="300" r="272" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF"/><stop offset="0.4" stop-color="#F3EAD2"/><stop offset="1" stop-color="#E9D9AE"/></radialGradient>'
+      : '<radialGradient id="g'+Math.random().toString(36).slice(2)+'" cx="300" cy="300" r="272" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF"/><stop offset="0.22" stop-color="#FFF8D2"/><stop offset="0.5" stop-color="#F5DE62"/><stop offset="0.78" stop-color="#D2DC4E"/><stop offset="1" stop-color="#A6C23C"/></radialGradient>';
+    svg.appendChild(defs);
+    var grad=defs.firstChild.getAttribute("id");
+    for(var i=0;i<N;i++){
+      var th=Math.PI*2/N*i, rOut=(i%2===0)?270:198, w=(i%2===0)?34:20, rIn=34;
+      var ux=Math.cos(th), uy=Math.sin(th), px=-uy, py=ux;
+      var pts=[[300+ux*rIn-px*w/2,300+uy*rIn-py*w/2],[300+ux*rIn+px*w/2,300+uy*rIn+py*w/2],[300+ux*rOut,300+uy*rOut]]
+        .map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ");
+      var poly=document.createElementNS(NS,"polygon");
+      poly.setAttribute("points",pts); poly.setAttribute("fill","url(#"+grad+")");
+      svg.appendChild(poly);
+    }
+    var c=document.createElementNS(NS,"circle");
+    c.setAttribute("cx",300); c.setAttribute("cy",300); c.setAttribute("r",52); c.setAttribute("fill","#fff");
+    svg.appendChild(c);
+    el.appendChild(svg);
+  }
+  document.querySelectorAll("[data-burst]").forEach(burst);
+})();
+</script>
+</body>
+</html>
