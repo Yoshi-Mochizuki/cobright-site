@@ -46,13 +46,12 @@
   .hero .inner{position:relative;max-width:var(--max);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
   .hero h1{font-size:clamp(29px,4.1vw,50px);line-height:1.55}
   .hero h1 .ph{display:inline-block;white-space:nowrap}
-  @media (max-width:360px){.hero h1{font-size:25px}}
   .hero .lead{margin-top:28px;font-size:19px;max-width:34em;color:#2b4236}
   .hero .meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
   .hero .actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
 
   /* generic section */
-  section.s{padding:96px 0}
+  section.s{padding:96px 0;scroll-margin-top:90px}
   section.s + section.s{border-top:1px solid var(--line)}
   .s .head{display:block}
   .s .head .kicker{margin-bottom:10px}
@@ -86,7 +85,7 @@
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
   .chips span{font-size:15.5px;border:1px solid var(--line);padding:5px 10px;border-radius:999px;background:#fff}
   .quote{margin-top:24px;padding-left:18px;border-left:2px solid var(--gold-lt);font-family:var(--serif);font-size:18px}
-  dl.facts{margin:22px 0 0;display:grid;grid-template-columns:186px 1fr;gap:10px 18px;font-size:17px}
+  dl.facts{margin:22px 0 0;display:grid;grid-template-columns:186px 1fr;gap:34px 18px;font-size:17px}
   dl.facts dt{color:var(--muted)}
 
   /* faq */
@@ -143,6 +142,26 @@
 
   footer.f{padding:34px 0;display:flex;justify-content:space-between;gap:16px;font-size:15px;color:var(--muted)}
 
+  @media (max-width:600px){
+    body{font-size:16px}
+    header.site .inner{flex-wrap:wrap;height:auto;padding:10px 0 0}
+    nav.links{display:flex;order:3;width:100%;overflow-x:auto;gap:18px;font-size:14px;padding:8px 0 10px;margin-top:6px;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
+    nav.links a{white-space:nowrap;opacity:.85}
+    section[id]{scroll-margin-top:130px}
+    .hero{padding:56px 0 48px}
+    .hero h1{font-size:26px}
+    .hero .lead{font-size:16.5px}
+    section.s{padding:56px 0}
+    .checks li{font-size:16px}
+    .card p,.menu p{font-size:15.5px}
+    .profile .text{font-size:16px}
+    .quote{font-size:16px}
+    dl.facts{grid-template-columns:1fr;gap:24px 0;font-size:16px}
+    dl.facts dd{padding-top:2px}
+    .contact dl{grid-template-columns:1fr;gap:2px 0}
+    .contact dd{overflow-wrap:anywhere}
+    footer.f{flex-direction:column;gap:6px}
+  }
   @media (max-width:860px){
     nav.links{display:none}
     .hero .inner{grid-template-columns:1fr}
@@ -358,11 +377,8 @@
         <p class="text">鋳造品製造メーカーの技術営業としてお客様との懸け橋となりながら、<br>グロービス経営大学院でMBAを取得。<br>在学中にGallup認定ストレングスコーチのライセンスを取得。<br>人の成長に伴走したいという想いから、コーチングを始める。</p>
         <dl class="facts">
           <dt>CliftonStrength<br>強み上位10資質</dt><dd>成長促進／責任感／収集心／ポジティブ／学習欲／最上志向／適応性／調和性／共感性／運命志向</dd>
-          
           <dt>私の価値観</dt><dd>人の喜びのために貢献することで、自分自身も喜びを感じる。</dd>
-          
-          <dt>任務</dt><dd>成長支援を通じ、人々の幸せを実現する。</dd>
-          
+          <dt>私の人生の任務</dt><dd>成長支援を通じ、人々の幸せを実現する。</dd>
           <dt>大事にしている言葉</dt><dd>「運は動より生ず」・「勇気は自信に先行し、経験が勇気を創る」・「一燈照隅、万燈照国」</dd>
         </dl>
       </div>
