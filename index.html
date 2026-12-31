@@ -40,8 +40,14 @@
   .cta:hover{background:var(--ink-2)}
   .cta.gold{background:var(--gold)}
 
+
+  /* Gallup-Certified Strengths Coach ロゴ（Web用：幅200px＝Gマーク高さ約44px、余白44px） */
+  .glogo{display:block;width:200px;height:auto;background:#fff}
+  .glogo-hero{position:absolute;top:56px;right:48px;z-index:3}
+  #profile .wrap{position:relative}
+  .glogo-profile{position:absolute;top:0;right:-20px;z-index:3}
   /* hero */
-  .hero{position:relative;overflow:hidden;padding:96px 0 84px}
+  .hero{position:relative;overflow:hidden;padding:170px 0 84px}
   .hero .burst-bg{position:absolute;left:-90px;top:-40px;width:620px;height:620px;opacity:.95;pointer-events:none}
   .hero .inner{position:relative;max-width:var(--max);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
   .hero h1{font-size:clamp(29px,4.1vw,50px);line-height:1.55}
@@ -149,7 +155,10 @@
     nav.links{display:flex;order:3;width:100%;overflow-x:auto;gap:18px;font-size:14px;padding:8px 0 10px;margin-top:6px;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
     nav.links a{white-space:nowrap;opacity:.85}
     section[id]{scroll-margin-top:130px}
-    .hero{padding:56px 0 48px}
+    .hero{padding:150px 0 48px}
+    .glogo-hero{top:44px;right:44px}
+    section.s{padding-top:56px}
+    .glogo-profile{position:static;margin:0 0 44px auto}
     .hero h1{font-size:26px}
     .hero .lead{font-size:16.5px}
     section.s{padding:56px 0}
@@ -212,6 +221,7 @@
 <!-- HERO -->
 <section class="hero">
   <span class="burst-bg" data-burst data-burst-cream></span>
+  <img class="glogo glogo-hero" src="gallup-logo.png" alt="Gallup-Certified Strengths Coach" width="751" height="207">
   <div class="inner">
     <div>
       <p class="kicker">Coaching &amp; Strengths</p>
@@ -366,6 +376,7 @@
 <!-- PROFILE -->
 <section class="s" id="profile">
   <div class="wrap">
+    <img class="glogo glogo-profile" src="gallup-logo.png" alt="Gallup-Certified Strengths Coach" width="751" height="207">
     <div class="head">
       <p class="kicker">04 — Profile</p>
       <div><h2>プロフィール</h2></div>
