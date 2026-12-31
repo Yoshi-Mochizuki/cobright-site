@@ -45,10 +45,10 @@
   .glogo{display:block;width:200px;height:auto;background:#fff}
   .hero-side{text-align:right}
   .hero-side .glogo{display:inline-block;margin-bottom:56px}
-  .name-row{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-  /* Gallupガイドライン準拠: クリアスペース=G高さ(幅200px時55px/Web最小幅146px)を白枠パディングで確保 */
-  .glogo-name{width:200px;height:auto;background:#fff;padding:56px}
-  @media (max-width:640px){.glogo-name{width:160px;padding:44px}}
+  .name-row{display:flex;align-items:center;gap:55px;flex-wrap:wrap}
+  /* 正式Web用ロゴ(EPS)は白ボックス・余白込み。ガイドライン: ロゴ外側のクリアスペース=G高さ(55px@200px幅) */
+  .glogo-name{width:200px;height:auto;background:#fff}
+  @media (max-width:640px){.glogo-name{width:160px} .name-row{gap:44px}}
   /* hero */
   .hero{position:relative;overflow:hidden;padding:96px 0 84px}
   .hero .burst-bg{position:absolute;left:-90px;top:-40px;width:620px;height:620px;opacity:.95;pointer-events:none}
@@ -242,7 +242,7 @@
       </div>
     </div>
     <div class="hero-side">
-      <img class="glogo glogo-hero" src="gallup-logo.png" alt="Gallup-Certified Strengths Coach" width="751" height="207">
+      <img class="glogo glogo-hero" src="gallup-logo.png" alt="Gallup-Certified Strengths Coach" width="750" height="206">
       <p class="small">Gallup Certified Strengths Coach<br>望月 昭良</p>
     </div>
   </div>
@@ -392,7 +392,7 @@
       <div>
         <div class="name-row">
           <h3>望月 昭良</h3>
-          <img class="glogo glogo-name" src="gallup-logo.png" alt="Gallup-Certified Strengths Coach" width="751" height="207">
+          <img class="glogo glogo-name" src="gallup-logo.png" alt="Gallup-Certified Strengths Coach" width="750" height="206">
         </div>
         <p class="role"><span class="nw">Co-Bright</span>　<span class="nw">Gallup認定ストレングスコーチ</span></p>
         <p class="text">鋳造品製造メーカーの技術営業としてお客様との懸け橋となりながら、<br>グロービス経営大学院でMBAを取得。<br>在学中にGallup認定ストレングスコーチのライセンスを取得。<br>人の成長に伴走したいという想いから、コーチングを始める。</p>
