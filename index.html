@@ -21,7 +21,7 @@
   p{margin:0}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
   .small{font-size:16px;color:var(--muted)}
-  .kicker{font-family:var(--serif);font-size:16px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}
+  .kicker{font-family:var(--serif);font-size:15px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;white-space:nowrap;display:block}
 
   /* draft ribbon */
   .draft{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--ink);color:var(--cream);font-size:14px;letter-spacing:.18em;padding:8px 12px;border-radius:2px;opacity:.85}
@@ -54,7 +54,8 @@
   /* generic section */
   section.s{padding:96px 0}
   section.s + section.s{border-top:1px solid var(--line)}
-  .s .head{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:baseline}
+  .s .head{display:block}
+  .s .head .kicker{margin-bottom:10px}
   .s h2{font-size:clamp(27px,2.6vw,37px)}
   .s .sub{margin-top:12px;color:var(--muted);font-size:17px}
 
@@ -116,15 +117,29 @@
   .coach-what ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
   .coach-what li{position:relative;padding-left:26px;font-size:17.5px;color:#31473b}
   .coach-what li:before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
-  .coach-vs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
-  .coach-vs article{border-top:2px solid var(--ink);padding-top:18px}
-  .coach-vs article.on{border-top-color:var(--gold)}
-  .coach-vs h3{font-size:20px}
-  .coach-vs .en{font-family:var(--serif);font-size:15px;letter-spacing:.18em;color:var(--gold)}
-  .coach-vs p{font-size:16.5px;color:var(--muted);margin-top:8px}
-  .scenes{margin-top:44px}
-  .scenes .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .scenes .tags span{font-size:15.5px;border:1px solid var(--line);padding:5px 12px;border-radius:999px;background:#fff}
+  .coach-vs{margin-top:52px;border:1px solid var(--line);background:#fff;padding:32px 30px}
+  .coach-vs .vs-label{font-family:var(--serif);font-size:14px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+  .coach-vs .vs-row{display:grid;grid-template-columns:1fr 1fr 34px 1.4fr;gap:18px;align-items:stretch;margin-top:18px}
+  .vs-other{border-top:1px solid var(--line);padding-top:14px;opacity:.62}
+  .vs-other .en{font-family:var(--serif);font-size:13px;letter-spacing:.18em;color:var(--muted)}
+  .vs-other h3{font-size:19px;margin-top:2px}
+  .vs-other p{font-size:15px;color:var(--muted);margin-top:6px}
+  .vs-arrow{align-self:center;text-align:center;font-family:var(--serif);font-size:26px;color:var(--gold)}
+  .vs-mine{background:var(--ink);color:var(--cream);padding:22px 22px 20px;border-top:3px solid var(--gold)}
+  .vs-mine .badge{display:inline-block;background:var(--gold);color:#12241c;font-size:13px;letter-spacing:.08em;padding:3px 10px;border-radius:2px}
+  .vs-mine .en{display:block;margin-top:14px;font-family:var(--serif);font-size:14px;letter-spacing:.2em;color:var(--gold-lt)}
+  .vs-mine h3{font-size:27px;margin-top:4px}
+  .vs-mine p{font-size:17px;color:#d6ded4;margin-top:8px}
+  .scenes{margin-top:44px;border:1px solid var(--line);background:#fff;padding:28px 26px 26px}
+  .scenes h3{font-size:19px;display:flex;align-items:center;gap:8px}
+  .scenes h3 .star{color:var(--gold);font-size:17px}
+  .scenes .grp{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);text-align:center}
+  .scenes .g-label{font-size:14px;letter-spacing:.14em;color:var(--gold)}
+  .scenes .cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 24px;margin-top:10px;color:var(--ink)}
+  .scenes .cloud span{line-height:1.5}
+  .scenes .w1{font-size:36px;font-weight:700}
+  .scenes .w2{font-size:28px;font-weight:600}
+  .scenes .w3{font-size:22px;font-weight:500}
 
   footer.f{padding:34px 0;display:flex;justify-content:space-between;gap:16px;font-size:15px;color:var(--muted)}
 
@@ -134,7 +149,14 @@
     .hero .burst-bg{width:380px;height:380px;left:-120px;top:-80px}
     .s .head{grid-template-columns:1fr;gap:6px}
     .cards,.menus{grid-template-columns:1fr}
-    .coach-intro,.coach-vs{grid-template-columns:1fr}
+    .coach-intro{grid-template-columns:1fr}
+    .coach-vs{padding:22px 18px}
+    .coach-vs .vs-row{grid-template-columns:1fr;gap:14px}
+    .vs-arrow{transform:rotate(90deg);font-size:22px}
+    .scenes{padding:22px 16px}
+    .scenes .w1{font-size:30px}
+    .scenes .w2{font-size:24px}
+    .scenes .w3{font-size:20px}
     .checks{grid-template-columns:1fr}
     .profile{grid-template-columns:1fr}
     .portrait{max-width:260px}
@@ -213,26 +235,40 @@
       </div>
     </div>
     <div class="coach-vs">
-      <article>
-        <p class="en">TEACHING</p>
-        <h3>ティーチング</h3>
-        <p>知識や正解を、教える。</p>
-      </article>
-      <article>
-        <p class="en">COUNSELING</p>
-        <h3>カウンセリング</h3>
-        <p>過去や感情に、寄り添う。</p>
-      </article>
-      <article class="on">
-        <p class="en">COACHING</p>
-        <h3>コーチング</h3>
-        <p>未来と行動に、伴走する。</p>
-      </article>
+      <p class="vs-label">ほかのアプローチとの違い</p>
+      <div class="vs-row">
+        <article class="vs-other">
+          <p class="en">TEACHING</p>
+          <h3>ティーチング</h3>
+          <p>知識や正解を、教える。</p>
+        </article>
+        <article class="vs-other">
+          <p class="en">COUNSELING</p>
+          <h3>カウンセリング</h3>
+          <p>過去や感情に、寄り添う。</p>
+        </article>
+        <div class="vs-arrow" aria-hidden="true">→</div>
+        <article class="vs-mine">
+          <span class="badge">Co-Bright がご提供するのは</span>
+          <p class="en">COACHING</p>
+          <h3>コーチング</h3>
+          <p>未来と行動に、伴走する。</p>
+        </article>
+      </div>
     </div>
     <div class="scenes">
-      <p class="small">こんな場面で使われています</p>
-      <div class="tags">
-        <span>リーダーシップ</span><span>部下育成</span><span>キャリアチェンジ</span><span>チームづくり</span><span>強みを生かす</span><span>意思決定</span><span>セルフマネジメント</span>
+      <h3><span class="star">★</span>こんな場面で使われています</h3>
+      <div class="grp">
+        <p class="g-label">仕事・マネジメント</p>
+        <div class="cloud">
+          <span class="w1">リーダーシップ</span><span class="w1">部下育成</span><span class="w2">チームづくり</span><span class="w3">意思決定</span>
+        </div>
+      </div>
+      <div class="grp">
+        <p class="g-label">キャリア・自分自身</p>
+        <div class="cloud">
+          <span class="w1">キャリアチェンジ</span><span class="w2">強みを生かす</span><span class="w3">セルフマネジメント</span>
+        </div>
       </div>
     </div>
   </div>
