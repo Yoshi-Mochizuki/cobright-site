@@ -44,11 +44,11 @@
   /* Gallup-Certified Strengths Coach ロゴ（Web用：幅200px＝Gマーク高さ約44px、余白44px） */
   .glogo{display:block;width:200px;height:auto;background:#fff}
   .hero-side{text-align:right}
-  .hero-side .glogo{display:inline-block;margin-bottom:56px}
+  .hero-side .glogo{display:inline-block;margin-bottom:56px;margin-right:32px}
   .name-row{display:flex;align-items:center;gap:55px;flex-wrap:wrap}
   /* 正式Web用ロゴ(EPS)は白ボックス・余白込み。ガイドライン: ロゴ外側のクリアスペース=G高さ(55px@200px幅) */
-  .glogo-name{width:200px;height:auto;background:#fff}
-  @media (max-width:640px){.glogo-name{width:160px} .name-row{gap:44px}}
+  .glogo-name{width:200px;height:auto;background:#fff;margin-bottom:56px}
+  @media (max-width:640px){.glogo-name{width:160px;margin-bottom:44px} .name-row{gap:44px}}
   /* hero */
   .hero{position:relative;overflow:hidden;padding:96px 0 84px}
   .hero .burst-bg{position:absolute;left:-90px;top:-40px;width:620px;height:620px;opacity:.95;pointer-events:none}
@@ -85,7 +85,7 @@
   .menu .price{font-family:var(--serif);color:var(--gold-lt);font-size:17px;letter-spacing:.08em}
 
   /* profile */
-  .profile{display:grid;grid-template-columns:300px 1fr;gap:44px;margin-top:44px;align-items:start}
+  .profile{display:grid;grid-template-columns:300px 1fr;gap:56px;margin-top:56px;align-items:start}
   .portrait{aspect-ratio:4/5;border:1px solid var(--line);background:repeating-linear-gradient(45deg,#f1ecdf,#f1ecdf 12px,#eae4d5 12px,#eae4d5 24px);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px;letter-spacing:.14em}
   .portrait img{width:100%;height:100%;object-fit:cover;display:block}
   .nw{white-space:nowrap}
