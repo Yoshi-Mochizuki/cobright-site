@@ -43,14 +43,13 @@
 
   /* Gallup-Certified Strengths Coach ロゴ（Web用：幅200px＝Gマーク高さ約44px、余白44px） */
   .glogo{display:block;width:200px;height:auto;background:#fff}
-  .hero-logo-wrap{position:absolute;top:56px;left:0;right:0;z-index:3;pointer-events:none}
-  .hero-logo-wrap .wrap{position:relative;height:0}
-  .hero-logo-wrap .glogo{position:absolute;top:0;right:-20px}
+  .hero-side{text-align:right}
+  .hero-side .glogo{display:inline-block;margin-bottom:44px}
   #profile .wrap{position:relative}
   .glogo-profile{position:absolute;top:0;right:-20px;z-index:3}
-  @media (max-width:1128px){.glogo-profile,.hero-logo-wrap .glogo{right:0}}
+  @media (max-width:1128px){.glogo-profile{right:0}}
   /* hero */
-  .hero{position:relative;overflow:hidden;padding:170px 0 84px}
+  .hero{position:relative;overflow:hidden;padding:96px 0 84px}
   .hero .burst-bg{position:absolute;left:-90px;top:-40px;width:620px;height:620px;opacity:.95;pointer-events:none}
   .hero .inner{position:relative;max-width:var(--max);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
   .hero h1{font-size:clamp(29px,4.1vw,50px);line-height:1.55}
@@ -158,12 +157,11 @@
     nav.links{display:flex;order:3;width:100%;overflow-x:auto;gap:18px;font-size:14px;padding:8px 0 10px;margin-top:6px;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
     nav.links a{white-space:nowrap;opacity:.85}
     section[id]{scroll-margin-top:130px}
-    .hero{padding:150px 0 48px}
-    .hero-logo-wrap{top:44px}
-    .hero-logo-wrap .glogo{right:24px}
+    .hero{padding:56px 0 48px}
     section.s{padding-top:56px}
     .glogo-profile{position:static;margin:0 0 44px auto}
     .hero h1{font-size:26px}
+    .hero-side{text-align:left}
     .hero .lead{font-size:16.5px}
     section.s{padding:56px 0}
     .checks li{font-size:16px}
@@ -181,13 +179,11 @@
     nav.links{display:flex;order:3;width:100%;overflow-x:auto;gap:18px;font-size:14px;padding:8px 0 10px;margin-top:6px;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
     nav.links a{opacity:.85}
     section[id]{scroll-margin-top:130px}
-    .hero{padding:150px 0 60px}
-    .hero-logo-wrap{top:44px}
-    .hero-logo-wrap .glogo{right:24px}
+    .hero{padding:64px 0 60px}
   }
   @media (max-width:860px){
     nav.links{display:none}
-    .hero .inner{grid-template-columns:1fr}
+    .hero .inner{grid-template-columns:1fr;gap:48px}
     .hero .burst-bg{width:380px;height:380px;left:-120px;top:-80px}
     .s .head{grid-template-columns:1fr;gap:6px}
     .cards,.menus{grid-template-columns:1fr}
@@ -234,9 +230,6 @@
 <!-- HERO -->
 <section class="hero">
   <span class="burst-bg" data-burst data-burst-cream></span>
-  <div class="hero-logo-wrap"><div class="wrap">
-    <img class="glogo glogo-hero" src="gallup-logo.png" alt="Gallup-Certified Strengths Coach" width="751" height="207">
-  </div></div>
   <div class="inner">
     <div>
       <p class="kicker">Coaching &amp; Strengths</p>
@@ -247,7 +240,8 @@
         <a class="cta" href="#menu">メニューを見る</a>
       </div>
     </div>
-    <div>
+    <div class="hero-side">
+      <img class="glogo glogo-hero" src="gallup-logo.png" alt="Gallup-Certified Strengths Coach" width="751" height="207">
       <p class="small">Gallup Certified Strengths Coach<br>望月 昭良（もちづき あきよし）</p>
     </div>
   </div>
