@@ -74,11 +74,6 @@
   /* ===== for layout ===== */
   .for-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:52px;align-items:stretch}
   .for-grid .checks{grid-template-columns:1fr;margin:0}
-  .happens{margin-top:0;border:1px solid var(--line);background:#fff;padding:34px 32px}
-  .happens h3{font-size:21px;color:var(--ink);text-align:left;margin-bottom:26px}
-  .happens ul{list-style:none;padding:0;margin:0}
-  .happens li{font-size:18px;color:var(--ink);text-align:left;position:relative;padding:12px 0 12px 28px}
-  .happens li:before{content:"◆";position:absolute;left:0;top:13px;color:var(--gold);font-size:14px}
   @media (max-width:820px){.for-grid{grid-template-columns:1fr}}
   .coach-vs{margin-top:36px;border:1px solid var(--line);background:#fff;padding:36px 28px}
   .vs-label{font-size:15px;letter-spacing:.2em;color:var(--gold);margin-bottom:26px}
@@ -107,12 +102,13 @@
   .scenes .w3{font-size:20px}
 
   /* ===== happens ===== */  /* ===== happens ===== */
-  .happens{margin-top:56px;border:1px solid var(--line);background:#fff;padding:40px 32px;text-align:center}
-  .happens h3{font-size:22px;margin-bottom:24px}
-  .happens ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .happens li{font-size:17px}
-  .happens li:before{content:"◆";display:block;color:var(--gold);font-size:13px;margin-bottom:10px}
-  @media (max-width:820px){.happens ul{grid-template-columns:repeat(2,1fr)}}
+
+  /* ===== happens（添付カードの忠実再現：白カード/1pxベージュ枠/濃緑見出し左寄せ/金◆縦リスト/区切り線なし/行間ゆったり）===== */
+  .happens{margin-top:0;border:1px solid var(--line);background:#fff;padding:36px 32px}
+  .happens h3{font-size:21px;color:var(--ink);text-align:left;margin:0 0 24px}
+  .happens ul{list-style:none;padding:0;margin:0;display:block}
+  .happens li{font-size:18px;color:var(--ink);text-align:left;position:relative;padding:13px 0 13px 30px;line-height:1.6}
+  .happens li:before{content:"◆";position:absolute;left:2px;top:14px;color:var(--gold);font-size:14px}
 
   /* ===== approach ===== */
   .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
