@@ -44,7 +44,10 @@
     radial-gradient(ellipse 62% 55% at 50% 42%, rgba(216,178,90,.28), transparent 70%),
     linear-gradient(180deg,#0E241B 0%, #17362A 62%, #0E241B 100%);overflow:hidden}
   .hero .inner{position:relative;max-width:880px;margin:0 auto;padding:120px 24px 100px}
-  .hero .glogo{display:inline-block;width:200px;background:#fff;margin-bottom:56px}
+  .hero .burst{width:110px;height:110px;display:block;margin:0 auto 36px}
+  .hero .brandline{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:44px}
+  .hero .brandline .wordmark{font-size:34px;letter-spacing:.02em;color:var(--cream);white-space:nowrap}
+  .hero .brandline .wordmark .b{color:var(--gold-lt)}
   .hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.7;letter-spacing:.08em}
   .hero h1 .line{display:block}
   .hero .lead{margin-top:32px;font-size:19px;color:#CFE0D2;max-width:34em;margin-left:auto;margin-right:auto}
@@ -168,7 +171,10 @@
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="inner">
-    <img class="glogo" src="gallup-logo.png" alt="Gallup-Certified Strengths Coach" width="750" height="206">
+    <div class="brandline">
+      <span class="burst" data-burst></span>
+      <span class="wordmark">Co-<span class="b">Bright</span></span>
+    </div>
     <h1>
       <span class="line">あなたの中の、</span>
       <span class="line">まだ見ぬ強みを照らす。</span>
