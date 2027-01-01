@@ -67,14 +67,19 @@
 
   /* ===== for you ===== */
   .checks{list-style:none;padding:0;margin:52px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .for-grid .checks li{padding:16px 24px}
-  .for-grid .checks li:before{margin-bottom:10px}
+  .for-grid .checks li{padding:8px 24px;font-size:17px}
+  .for-grid .checks li:before{margin-bottom:8px}
+  .for-grid .checks{gap:12px}
+  .for-grid .happens{padding:24px 32px}
   .checks li{position:relative;border:1px solid var(--line);background:#fff;padding:30px 24px;font-size:18px;text-align:center}
   .checks li:before{content:"";display:block;width:34px;height:3px;background:var(--gold);margin:0 auto 18px}
   @media (max-width:820px){.checks{grid-template-columns:1fr}}
 
+  .section-photo{display:block;width:100%;height:340px;object-fit:cover;margin-top:56px;border:1px solid var(--line)}
+
   /* ===== for layout ===== */
   .for-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:52px;align-items:stretch}
+  .for-grid>*,.for-grid .checks{align-self:stretch}
   .for-grid .checks{grid-template-columns:1fr;margin:0}
   @media (max-width:820px){.for-grid{grid-template-columns:1fr}}
   .coach-vs{margin-top:36px;border:1px solid var(--line);background:#fff;padding:36px 28px}
@@ -106,7 +111,7 @@
   /* ===== happens ===== */  /* ===== happens ===== */
 
   /* ===== happens（添付カードの忠実再現：白カード/1pxベージュ枠/濃緑見出し左寄せ/金◆縦リスト/区切り線なし/行間ゆったり）===== */
-  .happens{margin-top:0;border:1px solid var(--line);background:#fff;padding:26px 32px;align-self:center;width:72%}
+  .happens{margin-top:0;border:1px solid var(--line);background:#fff;padding:24px 32px;display:flex;flex-direction:column;justify-content:center}
   .happens h3{font-size:21px;color:var(--ink);text-align:left;margin:0 0 24px}
   .happens ul{list-style:none;padding:0;margin:0;display:block}
   .happens li{font-size:18px;color:var(--ink);text-align:left;position:relative;padding:13px 0 13px 30px;line-height:1.6}
@@ -225,6 +230,7 @@
     </div>
     <p class="msg" style="margin-top:52px">強みを言葉にし、<span class="em">見方を少し変える。</span><br>それだけで、人は前に進める。</p>
     <p class="body">「コーチ（coach）」の語源は、人を目的の場所へ送り届ける「馬車」。Co-Bright のコーチングは、対話を通して、その人が自分で考え、動き出すのを支える関わり方です。Gallupの資質を土台に、あなたの中のまだ見ぬ強みに光を当て、ありたい未来まで送り届けます。</p>
+    <img class="section-photo" src="photo-dialogue.png" alt="コーチングの対話シーン">
   </div>
 </section>
 
@@ -285,6 +291,7 @@
         <div class="cloud"><span class="w1">キャリアチェンジ</span><span class="w2">強みを生かす</span><span class="w3">セルフマネジメント</span></div>
       </div>
     </div>
+    <img class="section-photo" src="photo-strengths.png" alt="強みを書き出すノート">
   </div>
 </section>
 
@@ -332,6 +339,7 @@
         <p class="price">お見積りにて</p>
       </article>
     </div>
+    <img class="section-photo" src="photo-online.png" alt="オンラインコーチングの様子">
   </div>
 </section>
 
@@ -413,6 +421,7 @@
       <a class="cta" href="https://form.run/@akiyoshi-mochizuki--HKzrCJwwStPD4l3ELmbF" target="_blank" rel="noopener">無料相談はこちら（フォーム）</a>
     </div>
     <p class="mail">メールでのお問い合わせ：akiyoshi.mochizuki.2024@globis.ac.jp</p>
+    <img class="section-photo" src="photo-light.png" alt="木漏れ日の中を進む道">
   </div>
 </section>
 
