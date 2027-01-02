@@ -7,7 +7,7 @@
 <style>
   :root{
     --ink:#0E241B; --ink-2:#17362A; --cream:#FBF8F1; --cream-2:#F4EFE4;
-    --gold:#B0822A; --gold-lt:#D8B25A; --muted:#5E6D62; --line:#D9D1BD;
+    --gold:#1F6B4E; --gold-lt:#3D8E6C; --muted:#5E6D62; --line:#D9D1BD;
     --sans:"Calibri","Candara","Segoe UI","Hiragino Sans","Yu Gothic","游ゴシック",sans-serif;
     --max:1080px;
   }
@@ -23,29 +23,27 @@
 
 
   /* ===== header ===== */
-  header.site{position:sticky;top:0;z-index:40;background:rgba(14,36,27,.92);backdrop-filter:blur(8px);color:var(--cream)}
+  header.site{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);color:#24503C}
   .site .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:74px}
   .brand{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap;flex:none}
   .brand .burst{width:34px;height:34px;display:block}
   .brand .wordmark{font-size:27px;letter-spacing:.02em;white-space:nowrap}
   .brand .wordmark .b{color:var(--gold-lt)}
   nav.links{display:flex;gap:26px;font-size:17px}
-  nav.links a{text-decoration:none;color:var(--cream);opacity:.85;white-space:nowrap}
+  nav.links a{text-decoration:none;color:#24503C;opacity:.85;white-space:nowrap}
   nav.links a:hover{opacity:1;color:var(--gold-lt)}
-  .cta{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#fff;text-decoration:none;font-size:17px;padding:12px 22px;border-radius:2px}
+  .cta{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;background:#4FA47E;color:#fff;text-decoration:none;font-size:17px;padding:12px 22px;border-radius:2px}
   .cta:hover{filter:brightness(1.08)}
-  .cta.ghost{background:transparent;border:1px solid var(--gold-lt);color:var(--gold-lt)}
+  .cta.ghost{background:transparent;border:1px solid #4FA47E;color:#4FA47E}
   @media (max-width:900px){nav.links{display:none}}
 
   /* ===== hero（フルスクリーン型）===== */
-  .hero{position:relative;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--cream);background:
-    radial-gradient(ellipse 62% 55% at 50% 42%, rgba(216,178,90,.28), transparent 70%),
-    linear-gradient(180deg,#0E241B 0%, #17362A 62%, #0E241B 100%);overflow:hidden}
+  .hero{position:relative;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#24503C;background:linear-gradient(180deg,#FFFFFF 0%, #EAF6EF 100%);overflow:hidden}
   .hero .inner{position:relative;max-width:880px;margin:0 auto;padding:120px 24px 100px}
   .hero-burst{width:180px;height:180px;display:block;margin:0 auto 44px}
   .hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.7;letter-spacing:.08em}
   .hero h1 .line{display:block}
-  .hero .lead{margin-top:32px;font-size:19px;color:#CFE0D2;max-width:34em;margin-left:auto;margin-right:auto}
+  .hero .lead{margin-top:32px;font-size:19px;color:#17604A;max-width:34em;margin-left:auto;margin-right:auto}
   .hero .actions{margin-top:44px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
   .hero .scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:#9DB3A2;font-size:13px;letter-spacing:.3em}
 
@@ -142,11 +140,11 @@
   .vs-other h3{font-size:19px;margin:8px 0 6px}
   .vs-other p{font-size:16px;color:#31473b}
   .vs-arrow{color:var(--gold);font-size:30px;flex:none;display:flex;align-items:center;padding:0 22px}
-  .vs-mine{flex:1.1;padding:22px 18px;background:var(--ink);color:var(--cream);position:relative}
-  .vs-mine .en{color:var(--gold-lt)}
+  .vs-mine{flex:1.1;padding:22px 18px;background:#4FA47E;color:#fff;position:relative}
+  .vs-mine .en{color:#fff;opacity:.85}
   .vs-mine .badge{position:absolute;top:-13px;left:18px;font-size:13px;letter-spacing:.14em;background:var(--gold);color:#fff;padding:3px 10px}
   .vs-mine h3{font-size:21px;margin:10px 0 6px}
-  .vs-mine p{font-size:16px;color:#CFE0D2}
+  .vs-mine p{font-size:16px;color:#fff}
   @media (max-width:820px){.vs-row{flex-direction:column;gap:16px}.vs-arrow{transform:rotate(90deg);justify-content:center}}
   .scenes{margin-top:36px;border:1px solid var(--line);background:#fff;padding:36px 32px;text-align:center}
   .scenes h3{font-size:20px;text-align:left;border-bottom:1px solid var(--line);padding-bottom:16px}
@@ -179,26 +177,26 @@
 
   /* ===== menu ===== */
   .menus{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
-  .menu{background:var(--ink);color:var(--cream);padding:36px 30px;display:flex;flex-direction:column;gap:14px}
-  .menu .en{font-size:13px;letter-spacing:.28em;color:var(--gold-lt)}
+  .menu{background:#fff;color:var(--ink);border:1px solid var(--line);padding:36px 30px;display:flex;flex-direction:column;gap:14px}
+  .menu .en{font-size:13px;letter-spacing:.28em;color:var(--gold)}
   .menu h3{font-size:22px;line-height:1.6}
-  .menu p{font-size:17px;color:#CFE0D2;flex:1}
-  .menu .price{font-size:16px;color:var(--gold-lt);letter-spacing:.08em}
+  .menu p{font-size:17px;color:#31473b;flex:1}
+  .menu .price{font-size:16px;color:var(--gold);letter-spacing:.08em}
   .menu-photo{width:100%;height:170px;object-fit:cover;display:block;margin:-6px -6px 14px;width:calc(100% + 12px);max-width:none}
   .menu{padding:18px 24px 28px}
   @media (max-width:820px){.menus{grid-template-columns:1fr}}
 
   /* ===== greeting ===== */
-  .greeting{background:var(--ink);color:var(--cream)}
+  .greeting{background:var(--cream-2);color:var(--ink)}
   .greeting .sec-head .en{color:var(--gold-lt)}
-  .greeting .sec-head .sub{color:#B9C6B9}
+  .greeting .sec-head .sub{color:#17604A}
   .greeting .quote{font-size:clamp(22px,2.6vw,30px);line-height:2;text-align:center;margin-top:52px}
   .greeting .quote .em{color:var(--gold-lt)}
-  .greeting .story{margin:44px auto 0;max-width:42em;font-size:17.5px;color:#D6DED4}
+  .greeting .story{margin:44px auto 0;max-width:42em;font-size:17.5px;color:#31473b}
   .greeting .story p+p{margin-top:22px}
   .greet-grid{display:grid;grid-template-columns:340px 1fr;gap:56px;margin-top:56px;align-items:start}
   .greet-photo-wrap{display:flex;justify-content:center}
-  .greet-photo{width:100%;max-width:300px;height:auto;border:1px solid #2A4436}
+  .greet-photo{width:100%;max-width:300px;height:auto;border:1px solid var(--line)}
   .greeting .greet-text .quote{font-size:clamp(20px,2vw,25px);line-height:2;text-align:left;margin-top:0}
   .greeting .greet-text .story{margin-top:32px;max-width:none}
   @media (max-width:820px){.greet-grid{grid-template-columns:1fr}.greet-photo{max-width:240px}}
@@ -226,12 +224,12 @@
   details p{margin-top:14px;font-size:17px;color:#31473b}
 
   /* ===== contact ===== */
-  .contact{background:var(--ink);color:var(--cream);text-align:center}
-  .contact .sec-head h2{color:var(--cream)}
-  .contact .sec-head .sub{color:#B9C6B9}
+  .contact{background:var(--cream-2);color:var(--ink);text-align:center}
+  .contact .sec-head h2{color:var(--ink)}
+  .contact .sec-head .sub{color:#17604A}
   .contact .big{font-size:clamp(24px,2.8vw,34px);line-height:1.8;margin-top:56px}
   .contact .actions{margin-top:36px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-  .contact .mail{margin-top:26px;font-size:16px;color:#93A493}
+  .contact .mail{margin-top:26px;font-size:16px;color:#17604A}
 
   footer.f{padding:36px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--muted);max-width:var(--max);margin:0 auto}
 </style>
@@ -428,7 +426,6 @@
     <div class="sec-head">
       <span class="en">Profile</span>
       <h2>プロフィール</h2>
-      <p class="sub" style="margin-top:14px"><a href="profile.html" style="color:var(--gold);text-decoration:underline">経歴・学歴の詳細はこちら →</a></p>
     </div>
     <div class="profile">
       <div class="portrait"><img src="profile.jpg" alt="Yoshi Mochizuki プロフィール写真"></div>
@@ -443,7 +440,7 @@
           <dt>CliftonStrength<br>強み上位10資質</dt><dd>成長促進／責任感／収集心／ポジティブ／学習欲／最上志向／適応性／調和性／共感性／運命志向</dd>
           <dt>私の価値観</dt><dd>人の喜びのために貢献することで、自分自身も喜びを感じる。</dd>
           <dt>私の人生の任務</dt><dd>成長支援を通じ、人々の幸せを実現する。</dd>
-          <dt>大事にしている言葉</dt><dd>「運は動より生ず」・「勇気は自信に先行し、経験が勇気を創る」・「一燈照隅、万燈照国」</dd>
+          <dt>大事にしている言葉</dt><dd>「運は動より生ず」<br>「勇気は自信に先行し、経験が勇気を創る」<br>「一燈照隅、万燈照国」</dd>
         </dl>
       </div>
     </div>
@@ -471,7 +468,7 @@
     <div class="sec-head">
       <span class="en">Contact</span>
       <h2>お問い合わせ・無料相談</h2>
-      <p class="sub">「まず話を聞いてみたい」だけでも構いません。30分の無料相談をお受けしています。</p>
+      <p class="sub">「まず話を聞いてみたい」だけでも構いません。<br>30分の無料相談をお受けしています。</p>
     </div>
     <p class="big">一歩を、一緒に決めませんか。</p>
     <div class="actions">
