@@ -616,34 +616,7 @@
   <a class="p-cta" href="https://form.run/@akiyoshi-mochizuki--HKzrCJwwStPD4l3ELmbF" target="_blank" rel="noopener">無料相談はこちら（フォーム）</a>
 </div>
 
-<script>
-(function(){
-  var NS="http://www.w3.org/2000/svg", N=16;
-  function burst(el){
-    var svg=document.createElementNS(NS,"svg");
-    svg.setAttribute("viewBox","0 0 600 600");
-    svg.style.display="block"; svg.style.width="100%"; svg.style.height="100%";
-    var defs=document.createElementNS(NS,"defs");
-    var gid="g"+Math.random().toString(36).slice(2);
-    defs.innerHTML='<radialGradient id="'+gid+'" cx="300" cy="300" r="272" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF"/><stop offset="0.22" stop-color="#FFF8D2"/><stop offset="0.5" stop-color="#F5DE62"/><stop offset="0.78" stop-color="#D2DC4E"/><stop offset="1" stop-color="#A6C23C"/></radialGradient>';
-    svg.appendChild(defs);
-    for(var i=0;i<N;i++){
-      var th=Math.PI*2/N*i, rOut=(i%2===0)?270:198, w=(i%2===0)?34:20, rIn=34;
-      var ux=Math.cos(th), uy=Math.sin(th), px=-uy, py=ux;
-      var pts=[[300+ux*rIn-px*w/2,300+uy*rIn-py*w/2],[300+ux*rIn+px*w/2,300+uy*rIn+py*w/2],[300+ux*rOut,300+uy*rOut]]
-        .map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ");
-      var poly=document.createElementNS(NS,"polygon");
-      poly.setAttribute("points",pts); poly.setAttribute("fill","url(#"+gid+")");
-      svg.appendChild(poly);
-    }
-    var c=document.createElementNS(NS,"circle");
-    c.setAttribute("cx",300); c.setAttribute("cy",300); c.setAttribute("r",52); c.setAttribute("fill","#fff");
-    svg.appendChild(c);
-    el.appendChild(svg);
-  }
-  document.querySelectorAll("[data-burst]").forEach(burst);
-})();
-</script>
+
 </div>
 
 <!-- FAQ -->
